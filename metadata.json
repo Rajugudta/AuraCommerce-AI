@@ -1,0 +1,6 @@
+{
+  "name": "AuraCommerce AI",
+  "description": "Next-gen AI Growth & Agentic Commerce Platform for Razorpay merchants featuring Autonomous Customer Concierge, Merchant Growth Copilot, Dynamic Offer Engine, and Review Intelligence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #0A0A0A;
+    --card-surface: #121212;
+    --card-elevated: #18181B;
+    --border-subtle: #262626;
+    --border-strong: #3F3F46;
+    --text-primary: #EDEDED;
+    --text-muted: #A1A1AA;
+    --input-bg: #121212;
+    --input-border: #262626;
+    --input-text: #EDEDED;
+  }
+
+  :root.light, [data-theme="light"] {
+    --bg-main: #F8FAFC;
+    --card-surface: #FFFFFF;
+    --card-elevated: #F1F5F9;
+    --border-subtle: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text-primary: #0F172A;
+    --text-muted: #64748B;
+    --input-bg: #FFFFFF;
+    --input-border: #CBD5E1;
+    --input-text: #0F172A;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.01em;
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Space Grotesk', sans-serif;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ==========================================================================
+   EFFICIENT LIGHT MODE THEME OVERRIDES
+   ========================================================================== */
+
+.light {
+  color-scheme: light;
+}
+
+.light .bg-\[\#0A0A0A\] {
+  background-color: #F8FAFC !important;
+}
+
+.light .bg-\[\#0A0A0A\]\/90 {
+  background-color: rgba(248, 250, 252, 0.9) !important;
+}
+
+.light .bg-\[\#121212\] {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+}
+
+.light .bg-\[\#18181B\] {
+  background-color: #F1F5F9 !important;
+}
+
+.light .bg-\[\#1C1C1E\],
+.light .bg-\[\#141414\],
+.light .bg-\[\#14141E\],
+.light .bg-\[\#12121E\] {
+  background-color: #F8FAFC !important;
+}
+
+.light .bg-\[\#262626\] {
+  background-color: #E2E8F0 !important;
+}
+
+.light .border-\[\#262626\],
+.light .border-\[\#262626\]\/80,
+.light .border-\[\#27272A\],
+.light .border-zinc-800,
+.light .border-zinc-900 {
+  border-color: #E2E8F0 !important;
+}
+
+.light .border-\[\#3F3F46\],
+.light .border-zinc-700 {
+  border-color: #CBD5E1 !important;
+}
+
+/* Text adjustments for pristine light mode contrast */
+.light .text-white {
+  color: #0F172A !important;
+}
+
+/* Preserve bright white text inside explicitly colored badges and filled primary buttons */
+.light .bg-indigo-600 .text-white,
+.light .bg-emerald-600 .text-white,
+.light .bg-blue-600 .text-white,
+.light .bg-rose-600 .text-white,
+.light .bg-amber-600 .text-white,
+.light .bg-black .text-white,
+.light .bg-zinc-900 .text-white,
+.light button.bg-indigo-600,
+.light button.bg-emerald-600,
+.light button.bg-blue-600,
+.light .bg-gradient-to-tr .text-white,
+.light .badge-solid-white {
+  color: #FFFFFF !important;
+}
+
+.light .text-\[\#EDEDED\] {
+  color: #0F172A !important;
+}
+
+.light .text-zinc-100,
+.light .text-zinc-200 {
+  color: #1E293B !important;
+}
+
+.light .text-zinc-300 {
+  color: #334155 !important;
+}
+
+.light .text-zinc-400 {
+  color: #64748B !important;
+}
+
+.light .text-zinc-500 {
+  color: #94A3B8 !important;
+}
+
+/* Light Mode Input & Form Elements */
+.light input:not([type="checkbox"]):not([type="radio"]),
+.light textarea,
+.light select {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Light Mode Active Tabs & Inverted Buttons */
+.light nav button.bg-white {
+  background-color: #0F172A !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.12) !important;
+}
+
+.light nav button.bg-white svg {
+  color: #FFFFFF !important;
+}
+
+.light .hover\:bg-\[\#18181B\]:hover,
+.light .hover\:bg-\[\#1C1C1E\]:hover {
+  background-color: #E2E8F0 !important;
+}
+
+/* Light Mode Table and Card helpers */
+.light .card-bold {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+}
+
+.light .card-elevated {
+  background-color: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+/* Bold Typography Utilities */
+.tracking-display {
+  letter-spacing: -0.04em;
+}
+
+.text-label-bold {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+}
+
+.card-bold {
+  background-color: #121212;
+  border: 1px solid #262626;
+  border-radius: 1rem;
+}
+
+.card-elevated {
+  background-color: #18181B;
+  border: 1px solid #27272A;
+  border-radius: 1rem;
+}
